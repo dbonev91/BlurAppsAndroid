@@ -5,3 +5,8 @@ local.properties
 *.keystore
 *.p12
 build.log
+.env
+.env.*
+key*.json
+*.pem
+*.pepk

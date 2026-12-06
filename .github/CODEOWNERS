@@ -1,0 +1,7 @@
+# Every change to the workflow and build files needs the owner.
+/.github/ @dbonev91
+**/*.gradle @dbonev91
+**/gradle/ @dbonev91
+**/gradle.properties @dbonev91
+**/gradlew @dbonev91
+**/gradlew.bat @dbonev91
