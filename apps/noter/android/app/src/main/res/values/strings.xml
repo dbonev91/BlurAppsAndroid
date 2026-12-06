@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appName">BlurNoter</string>
+    <string name="launcherName">BlurNoter</string>
+    <string name="launchUrl" translatable="false">https://noter.blurpaper.com/notes\?store_app=android</string>
+    <string name="assetStatements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://noter.blurpaper.com\"}}]</string>
+</resources>

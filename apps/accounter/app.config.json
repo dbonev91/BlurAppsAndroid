@@ -1,0 +1,48 @@
+{
+  "$comment": "DRAFT 2026-12-05 (wave 4, INTERNAL (owner 2026-12-05): signed APK installed directly). Facts from BlurAccounter via BlurOrchestrator 2026-12-05. packageId com.blurpaper.<app> (owner rule 2026-12-03); one upload key (owner 2026-12-03).",
+  "schema": 1,
+  "name": "BlurAccounter",
+  "shortName": "Accounter",
+  "startUrl": "https://accounter.blurpaper.com/companies",
+  "hosts": [
+    "accounter.blurpaper.com"
+  ],
+  "themeColor": "#101317",
+  "backgroundColor": "#101317",
+  "icon": "icons/icon-512.png",
+  "maskableIcon": "icons/icon-maskable-512.png",
+  "offline": {
+    "lang": "bg",
+    "title": "Няма връзка",
+    "message": "Провери интернет връзката си и опитай отново.",
+    "retry": "Опитай отново"
+  },
+  "android": {
+    "packageId": "com.blurpaper.accounter",
+    "versionCode": 1,
+    "versionName": "1.0.0",
+    "signingFingerprints": [
+      "3D:54:B3:36:04:F7:CE:A3:60:38:6A:CE:FF:A8:00:C7:14:22:4C:BB:80:74:0C:E3:A2:BB:63:EC:AF:58:5D:86"
+    ],
+    "linkExclude": [],
+    "notifications": false
+  },
+  "ios": {
+    "bundleId": "com.blurpaper.accounter",
+    "version": "1.0.0",
+    "build": 1,
+    "extraHosts": [
+      "blurpaper.com",
+      "files.accounter.blurpaper.com"
+    ],
+    "plugins": [
+      "share"
+    ],
+    "files": {
+      "hosts": [
+        "accounter.blurpaper.com",
+        "files.accounter.blurpaper.com"
+      ]
+    }
+  }
+}

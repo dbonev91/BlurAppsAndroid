@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appName">BlurTexter</string>
+    <string name="launcherName">BlurTexter</string>
+    <string name="launchUrl" translatable="false">https://texter.blurpaper.com/chat\?store_app=android</string>
+    <string name="assetStatements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://texter.blurpaper.com\"}}]</string>
+</resources>

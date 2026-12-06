@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appName">BlurBoard</string>
+    <string name="launcherName">BlurBoard</string>
+    <string name="launchUrl" translatable="false">https://board.blurpaper.com/board\?store_app=android</string>
+    <string name="assetStatements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://board.blurpaper.com\"}}]</string>
+</resources>

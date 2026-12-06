@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appName">BlurPrintProgress</string>
+    <string name="launcherName">Print</string>
+    <string name="launchUrl" translatable="false">https://print-progress.blurpaper.com/app\?store_app=android</string>
+    <string name="assetStatements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://print-progress.blurpaper.com\"}}]</string>
+</resources>

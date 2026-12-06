@@ -1,0 +1,46 @@
+{
+  "$comment": "DRAFT 2026-12-02 (owner chose plan A). From the live manifest. packageId/bundleId com.blurpaper.<app> APPROVED (owner 2026-12-03). Paths confirmed by the app session 2026-12-02. One upload key for all apps APPROVED (owner 2026-12-03); signingFingerprints = the BlurPaper upload key.",
+  "schema": 1,
+  "name": "BlurWriter",
+  "shortName": "BlurWriter",
+  "startUrl": "https://writer.blurpaper.com/documents",
+  "hosts": [
+    "writer.blurpaper.com"
+  ],
+  "themeColor": "#101317",
+  "backgroundColor": "#101317",
+  "icon": "icons/icon-512.png",
+  "maskableIcon": "icons/icon-maskable-512.png",
+  "offline": {
+    "lang": "bg",
+    "title": "Няма връзка",
+    "message": "Провери интернет връзката си и опитай отново.",
+    "retry": "Опитай отново"
+  },
+  "android": {
+    "packageId": "com.blurpaper.writer",
+    "versionCode": 1,
+    "versionName": "1.0.0",
+    "signingFingerprints": [
+      "3D:54:B3:36:04:F7:CE:A3:60:38:6A:CE:FF:A8:00:C7:14:22:4C:BB:80:74:0C:E3:A2:BB:63:EC:AF:58:5D:86"
+    ],
+    "linkExclude": [
+      "/auth"
+    ]
+  },
+  "ios": {
+    "bundleId": "com.blurpaper.writer",
+    "version": "1.0.0",
+    "build": 1,
+    "linkExclude": [
+      "/auth",
+      "/auth/*"
+    ],
+    "extraHosts": [
+      "blurpaper.com"
+    ],
+    "plugins": [
+      "share"
+    ]
+  }
+}

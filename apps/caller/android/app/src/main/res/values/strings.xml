@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appName">BlurCaller</string>
+    <string name="launcherName">BlurCaller</string>
+    <string name="launchUrl" translatable="false">https://caller.blurpaper.com/rooms\?store_app=android</string>
+    <string name="assetStatements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://caller.blurpaper.com\"}}]</string>
+</resources>

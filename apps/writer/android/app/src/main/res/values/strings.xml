@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appName">BlurWriter</string>
+    <string name="launcherName">BlurWriter</string>
+    <string name="launchUrl" translatable="false">https://writer.blurpaper.com/documents\?store_app=android</string>
+    <string name="assetStatements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://writer.blurpaper.com\"}}]</string>
+</resources>

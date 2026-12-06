@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appName">BlurTraveller</string>
+    <string name="launcherName">Traveller</string>
+    <string name="launchUrl" translatable="false">https://traveller.blurpaper.com/map\?store_app=android</string>
+    <string name="assetStatements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://traveller.blurpaper.com\"}}]</string>
+</resources>

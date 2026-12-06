@@ -1,0 +1,64 @@
+{
+  "$comment": "DRAFT 2026-12-05 (wave 2, owner asked). Facts from BlurCaller via BlurOrchestrator 2026-12-05. packageId com.blurpaper.<app> (owner rule 2026-12-03); one upload key (owner 2026-12-03).",
+  "schema": 1,
+  "name": "BlurCaller",
+  "shortName": "BlurCaller",
+  "startUrl": "https://caller.blurpaper.com/rooms",
+  "hosts": [
+    "caller.blurpaper.com"
+  ],
+  "themeColor": "#101317",
+  "backgroundColor": "#101317",
+  "icon": "icons/icon-512.png",
+  "maskableIcon": "icons/icon-maskable-512.png",
+  "offline": {
+    "lang": "bg",
+    "title": "Няма връзка",
+    "message": "Провери интернет връзката си и опитай отново.",
+    "retry": "Опитай отново"
+  },
+  "android": {
+    "packageId": "com.blurpaper.caller",
+    "versionCode": 1,
+    "versionName": "1.0.0",
+    "signingFingerprints": [
+      "3D:54:B3:36:04:F7:CE:A3:60:38:6A:CE:FF:A8:00:C7:14:22:4C:BB:80:74:0C:E3:A2:BB:63:EC:AF:58:5D:86"
+    ],
+    "linkExclude": [
+      "/login",
+      "/auth/paper",
+      "/api/hook"
+    ],
+    "notifications": true
+  },
+  "ios": {
+    "bundleId": "com.blurpaper.caller",
+    "version": "1.0.0",
+    "build": 1,
+    "linkExclude": [
+      "/login",
+      "/login/*",
+      "/auth/paper",
+      "/auth/paper/*",
+      "/api/hook",
+      "/api/hook/*"
+    ],
+    "openOutside": [
+      "/api/hook"
+    ],
+    "extraHosts": [
+      "blurpaper.com"
+    ],
+    "usage": {
+      "camera": "Камерата е нужна за видеото ви в разговорите, в които влизате.",
+      "microphone": "Микрофонът е нужен за гласа ви в разговорите."
+    },
+    "plugins": [
+      "share"
+    ],
+    "push": {
+      "fallback": "Ново известие",
+      "timeSensitive": true
+    }
+  }
+}
