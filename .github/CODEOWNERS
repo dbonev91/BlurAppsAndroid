@@ -5,3 +5,4 @@
 **/gradle.properties @dbonev91
 **/gradlew @dbonev91
 **/gradlew.bat @dbonev91
+/tools/ @dbonev91

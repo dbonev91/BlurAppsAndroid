@@ -1,0 +1,17 @@
+{
+  "name": "store-wrap",
+  "version": "0.19.2",
+  "private": true,
+  "description": "Puts a web app into the app stores from one app.config.json: an Android Trusted Web Activity project and a thin iOS shell. No dependencies.",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "store-wrap": "bin/store-wrap.mjs"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\""
+  }
+}

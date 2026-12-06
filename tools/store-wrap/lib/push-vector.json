@@ -1,0 +1,8 @@
+{
+  "about": "store-wrap push vector v1: an RFC 8291 aes128gcm record in the enc field. The extension must open enc with install_private_key and auth and get payload exactly. Test keys only.",
+  "install_private_key": "1UJur1cN-92s9GzrTaer5txUT5mNqkPKj53njMMusOk",
+  "p256dh": "BO6AqMKvGDnhOODQ_VmRHA3F_Trx4w3LtvgxBkVzRmyGfRotEewqkQhSLGb62h85292tSAdclBjQQqNsKBF4p6U",
+  "auth": "RGcFJoYS3Hw8QUFOUBDLBw",
+  "payload": "{\"title\":\"Test reminder\",\"body\":\"Hello · Здравей\",\"url\":\"/x/1\",\"tag\":\"t1\",\"lang\":\"en\"}",
+  "apns_body": "{\"aps\":{\"alert\":{\"loc-key\":\"STORE_PUSH\"},\"mutable-content\":1,\"sound\":\"default\"},\"enc\":\"yYtY4OKClz5x99koHayl2wAAEABBBOZOurhq2Bq_1bJiKHPRC_MJuMmQpiuykH9oKoxoTvgPkd5eBoDJUjUDbfwYbayKJcVN_Hm6hvZ4oKPeJcS3O9nHjs4-ME40hcmxrOjkNCtj_cmjSfCWV-mUFu1AIfqqEBcl6WYOd4zCam9WzHp0_pyF3RrULhl2imRNdKN5abLuwBP_zgDYkAvE6hClZuV7QA79MxfeJVtFI-io4sM_EmrUHX6BKKylXFWLAW9qZe8\"}"
+}

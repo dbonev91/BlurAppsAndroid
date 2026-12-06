@@ -1,0 +1,30 @@
+{
+  "$comment": "Example only: every name, host and ID here is made up. Each app keeps its own copy in its own place.",
+  "schema": 1,
+  "name": "Example Shop",
+  "shortName": "Example",
+  "startUrl": "https://shop.example.com/",
+  "hosts": ["shop.example.com"],
+  "themeColor": "#101317",
+  "backgroundColor": "#101317",
+  "icon": "icons/icon-512.png",
+  "maskableIcon": "icons/icon-maskable-512.png",
+  "offline": {
+    "lang": "en",
+    "title": "No connection",
+    "message": "Check your internet connection and try again.",
+    "retry": "Try again"
+  },
+  "android": {
+    "packageId": "com.example.shop",
+    "versionCode": 1,
+    "versionName": "1.0.0",
+    "signingFingerprints": []
+  },
+  "ios": {
+    "bundleId": "com.example.shop",
+    "version": "1.0.0",
+    "build": 1,
+    "linkExclude": ["/admin/*"]
+  }
+}

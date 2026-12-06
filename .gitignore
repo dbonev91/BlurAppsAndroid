@@ -10,3 +10,5 @@ build.log
 key*.json
 *.pem
 *.pepk
+# store-wrap ships a public test certificate fixture
+!/tools/store-wrap/test/fixtures/*.pem

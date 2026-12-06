@@ -1,0 +1,10 @@
+node_modules/
+out/
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+*.p8
+*.mobileprovision
+*.pepk

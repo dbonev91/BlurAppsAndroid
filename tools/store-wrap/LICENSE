@@ -1,0 +1,15 @@
+
+Licence of shared services and code (covers shared publishing, shared image templates (TemplateRender), AIRender, session keys, letter-nudge, GlyphAlign, font-patch, namescan, quire-maths, store-wrap and store-ready):
+
+Copyright (c) 2026 БЛЪРПЕЙПЪР ЕООД. All rights reserved.
+
+- We give the Client a non-exclusive, non-transferable right to use the shared services, and any shared code that runs in its site, only for its own site and business, while these terms run.
+- The Client's contractors may use them only while working for the Client, bound by these same terms; the Client is responsible for them.
+- The Client must not copy the shared code elsewhere, or share, sublicense or resell it, or offer the services to anyone else.
+- Access keys and secrets are for the Client's own site only, and must never be shared.
+- Posts and rendered images belong to the Client. We keep all rights in the services and the code.
+- The right ends when these terms or the service end.
+- Warranty and liability are as set out in the client terms. Outside those terms, the services and code are provided as is, without warranty of any kind.
+
+Status: English final; Bulgarian version and lawyer check pending (with the client terms).
+
