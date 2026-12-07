@@ -19,7 +19,7 @@
   },
   "android": {
     "packageId": "com.blurpaper.accounter",
-    "versionCode": 1,
+    "versionCode": 2,
     "versionName": "1.0.0",
     "signingFingerprints": [
       "3D:54:B3:36:04:F7:CE:A3:60:38:6A:CE:FF:A8:00:C7:14:22:4C:BB:80:74:0C:E3:A2:BB:63:EC:AF:58:5D:86"

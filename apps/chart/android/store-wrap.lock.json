@@ -2,7 +2,7 @@
   "generator": "store-wrap",
   "version": "0.20.0",
   "kind": "android",
-  "configSha256": "f9b8733fb586b12df9951f536104de766bea50551402b0f53fe98d74f3f92615",
+  "configSha256": "1f78bf684b23c933d11627bf71ed9ae898816d36d2dda257f72aa52ec3419cf9",
   "tools": {
     "gradle": "9.8.2",
     "gradleSha256": "21bd5da2de49b642904077f38c0efdc7778e92b3ed0889392dca61b97e389607",
@@ -19,7 +19,7 @@
   "files": {
     ".gitignore": "41ffe7a53e06f32ff2789c6254c53b4c9a98c8e5387e08544e6ca0dbee18c23b",
     "README.md": "bb07e9419b69d767ddf5b12476f13d5d6accf836454da254f30be25550c76255",
-    "app/build.gradle": "4e7ba30e4190424169ff3c2fd4a3650e15f80398a1bc3139f67eb4940b330a02",
+    "app/build.gradle": "ae5534925fad53661ffc7eb723d884145ce8c47094d410a2276d431c7eda62cf",
     "app/src/main/AndroidManifest.xml": "d002494cb664c327ce47b2aca127880f757a016cfece3b2add1e6adbb165b76c",
     "app/src/main/java/com/blurpaper/chart/StoreLauncherActivity.java": "3157d34df301dbe6d1a78dff00ee752978ad7363461fdffcfe7c9c47a89993f3",
     "app/src/main/res/drawable-nodpi/ic_maskable.png": "2228d5c6385f341fef266da45fa840b60f3f997b6beaca253aaa0a8a4bbdae7e",
