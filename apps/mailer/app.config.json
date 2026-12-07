@@ -28,7 +28,8 @@
       "/login",
       "/connect",
       "/sent-by-apps",
-      "/admin"
+      "/admin",
+      "/auth/paper"
     ],
     "notifications": true
   },

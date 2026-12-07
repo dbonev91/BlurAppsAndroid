@@ -1,7 +1,7 @@
 // Every build tool the generated projects fetch, with exact versions.
 // Nothing else is downloaded. Change these only together with a CHANGELOG line and a new tag.
 
-export const TEMPLATE_VERSION = '0.19.2';
+export const TEMPLATE_VERSION = '0.20.0';
 
 export const ANDROID = Object.freeze({
   // Gradle wrapper; the checksum is Gradle's published sha256 of the -bin.zip.

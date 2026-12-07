@@ -12,7 +12,7 @@ export const SCHEMA = 1;
 const TOP_KEYS = ['$comment', 'schema', 'name', 'shortName', 'startUrl', 'hosts', 'themeColor', 'backgroundColor',
   'icon', 'maskableIcon', 'offline', 'android', 'ios', 'windows'];
 const ANDROID_KEYS = ['packageId', 'versionCode', 'versionName', 'signingFingerprints', 'linkExclude', 'notifications'];
-const IOS_KEYS = ['bundleId', 'teamId', 'appStoreId', 'version', 'build', 'linkExclude', 'openOutside', 'extraHosts', 'usage', 'plugins', 'push', 'files'];
+const IOS_KEYS = ['bundleId', 'teamId', 'appStoreId', 'version', 'build', 'linkExclude', 'openOutside', 'extraHosts', 'usage', 'plugins', 'push', 'files', 'privacyCover'];
 const IOS_PLUGINS = ['share'];
 // Device permissions a page may ask for; iOS ends the app if the purpose text is missing.
 export const IOS_USAGE_KEYS = { camera: 'NSCameraUsageDescription', microphone: 'NSMicrophoneUsageDescription', location: 'NSLocationWhenInUseUsageDescription' };
@@ -218,6 +218,9 @@ export function validateConfig(cfg) {
           else if (!USAGE_TEXT.test(fb)) errors.push('config.ios.push.fallback: plain text only (no quotes, $, backticks, backslashes, <, >, & or line breaks)');
           if (o.push.timeSensitive !== undefined && typeof o.push.timeSensitive !== 'boolean') errors.push('config.ios.push.timeSensitive: must be true or false');
         }
+      }
+      if (o.privacyCover !== undefined && typeof o.privacyCover !== 'boolean') {
+        errors.push('config.ios.privacyCover: must be true or false');
       }
       if (o.files !== undefined) {
         if (!isObject(o.files)) errors.push('config.ios.files: must be an object ({ hosts })');

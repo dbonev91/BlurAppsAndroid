@@ -164,9 +164,9 @@ class StoreAppViewController: CAPBridgeViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         // Downloads and window.print(), which the web view does not do by itself.
-        StoreFiles.shared.attach(webView)${hasPush(cfg) ? '\n        StorePushHandler.shared.attach(webView)' : ''}
+        StoreFiles.shared.attach(webView)${hasPush(cfg) ? '\n        StorePushHandler.shared.attach(webView)' : ''}${cfg.ios.privacyCover ? '\n        watchPrivacyCover()' : ''}
     }
-
+${cfg.ios.privacyCover ? privacyCoverSwift(cfg.backgroundColor) : ''}
     static let headerScript = #"""
 ${script}
 """#
@@ -175,6 +175,47 @@ ${script}
 ${PRINT_SCRIPT}
 """#
 }${handler}
+`;
+}
+
+// ios.privacyCover: a plain cover over the whole window while the app is not active, so the app switcher's
+// snapshot shows no page content. Only the background colour; no picture of the page.
+function privacyCoverSwift(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  return `
+    // PrivacyCover: up before the app leaves the screen, down when it is active again.
+    private var privacyCover: UIView?
+
+    private func watchPrivacyCover() {
+        let center = NotificationCenter.default
+        center.addObserver(self, selector: #selector(showPrivacyCover), name: UIApplication.willResignActiveNotification, object: nil)
+        center.addObserver(self, selector: #selector(showPrivacyCover), name: UIApplication.didEnterBackgroundNotification, object: nil)
+        center.addObserver(self, selector: #selector(hidePrivacyCover), name: UIApplication.didBecomeActiveNotification, object: nil)
+    }
+
+    @objc private func showPrivacyCover() {
+        let host: UIView = view.window ?? view
+        if let cover = privacyCover {
+            host.bringSubviewToFront(cover)
+            return
+        }
+        let cover = UIView(frame: host.bounds)
+        cover.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        cover.backgroundColor = UIColor(red: ${r} / 255, green: ${g} / 255, blue: ${b} / 255, alpha: 1)
+        host.addSubview(cover)
+        host.bringSubviewToFront(cover)
+        privacyCover = cover
+    }
+
+    @objc private func hidePrivacyCover() {
+        privacyCover?.removeFromSuperview()
+        privacyCover = nil
+    }
+
+    deinit {
+        NotificationCenter.default.removeObserver(self)
+    }
 `;
 }
 
@@ -275,7 +316,12 @@ simulator without signing (no Apple account, no secrets) on ${IOS.runner}, and r
 - window.print() opens the system print dialog for the page.
 - Only pages on ${filesHosts(cfg).join(', ')} (https, default port) may download or print. Set ios.files.hosts to change
   this; other sites shown in the app (sign-in, payment) cannot.
-
+${cfg.ios.privacyCover ? `
+## Privacy cover
+- ios.privacyCover is on: when the app stops being active (app switcher, Home, a call), a plain cover in the
+  background colour ${cfg.backgroundColor} lies over the whole window, so the system's snapshot shows no page content.
+  It comes off when the app is active again. Screenshots taken while the app is open are not blocked.
+` : ''}
 ${hasPush(cfg) ? `## Push
 - The page asks \\\`window.webkit.messageHandlers.storePush.postMessage({ op: "get" })\\\` and gets
   \\\`{ token, env, p256dh, auth }\\\`, or \\\`{ denied: true }\\\` when notifications are off. Only main-frame https pages of
