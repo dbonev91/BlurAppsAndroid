@@ -1,0 +1,45 @@
+{
+  "$comment": "PUBLIC later (owner 2026-12-08: make it an app). DRAFT from https://reeler.blurpaper.com by store-wrap new 0.20.0, 2026-12-08. Review before the first build: android/ios linkExclude (sign-in, admin, embeds), ios.openOutside, ios.extraHosts (sign-in hosts), push, usage texts. Facts from BlurReeler via BlurOrchestrator 2026-12-08: start / (sign-in /login stays in the app, own password sign-in, no BlurPaper sign-in); /studio/connect/publisher (consent on publish.blurpaper.com, back to .../done) and /studio/out/<id>?download=1 open in the browser; uploads up to 1 GB, MP4 downloads up to ~950 MB; no push, camera or mic. iOS open question: Safari lacks the app session for the /done return and the download.",
+  "schema": 1,
+  "name": "BlurReeler",
+  "shortName": "Reeler",
+  "startUrl": "https://reeler.blurpaper.com/",
+  "hosts": [
+    "reeler.blurpaper.com"
+  ],
+  "themeColor": "#101317",
+  "backgroundColor": "#101317",
+  "icon": "icons/icon-512.png",
+  "maskableIcon": "icons/icon-maskable-512.png",
+  "android": {
+    "packageId": "com.blurpaper.reeler",
+    "versionCode": 1,
+    "versionName": "1.0.0",
+    "signingFingerprints": [
+      "3D:54:B3:36:04:F7:CE:A3:60:38:6A:CE:FF:A8:00:C7:14:22:4C:BB:80:74:0C:E3:A2:BB:63:EC:AF:58:5D:86"
+    ],
+    "notifications": false,
+    "linkExclude": [
+      "/studio/connect/publisher",
+      "/studio/out"
+    ]
+  },
+  "ios": {
+    "bundleId": "com.blurpaper.reeler",
+    "version": "1.0.0",
+    "build": 1,
+    "plugins": [
+      "share"
+    ],
+    "linkExclude": [
+      "/studio/connect/publisher",
+      "/studio/connect/publisher/*",
+      "/studio/out",
+      "/studio/out/*"
+    ],
+    "openOutside": [
+      "/studio/connect/publisher",
+      "/studio/out"
+    ]
+  }
+}
