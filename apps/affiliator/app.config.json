@@ -1,0 +1,42 @@
+{
+  "$comment": "INTERNAL only (owner 2026-12-08). DRAFT from https://affiliator.blurpaper.com by store-wrap new 0.20.0, 2026-12-08. Review before the first build: android/ios linkExclude (sign-in, admin, embeds), ios.openOutside, ios.extraHosts (sign-in hosts), push, usage texts. Facts from BlurAffiliator via BlurOrchestrator 2026-12-08: start /app; BlurPaper sign-in (/auth/paper outside the app); /api/hook/* outside; /office is in-app (office role); partner links to blurpaper.com product pages; no push, files, camera or mic; clipboard copy only.",
+  "schema": 1,
+  "name": "BlurAffiliator",
+  "shortName": "Affiliator",
+  "startUrl": "https://affiliator.blurpaper.com/app",
+  "hosts": [
+    "affiliator.blurpaper.com"
+  ],
+  "themeColor": "#101317",
+  "backgroundColor": "#101317",
+  "icon": "icons/icon-512.png",
+  "maskableIcon": "icons/icon-maskable-512.png",
+  "android": {
+    "packageId": "com.blurpaper.affiliator",
+    "versionCode": 1,
+    "versionName": "1.0.0",
+    "signingFingerprints": [
+      "3D:54:B3:36:04:F7:CE:A3:60:38:6A:CE:FF:A8:00:C7:14:22:4C:BB:80:74:0C:E3:A2:BB:63:EC:AF:58:5D:86"
+    ],
+    "notifications": false,
+    "linkExclude": [
+      "/auth/paper",
+      "/api/hook"
+    ]
+  },
+  "ios": {
+    "bundleId": "com.blurpaper.affiliator",
+    "version": "1.0.0",
+    "build": 1,
+    "plugins": [],
+    "linkExclude": [
+      "/auth/paper",
+      "/auth/paper/*",
+      "/api/hook",
+      "/api/hook/*"
+    ],
+    "extraHosts": [
+      "blurpaper.com"
+    ]
+  }
+}

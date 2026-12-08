@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appName">BlurAffiliator</string>
+    <string name="launcherName">Affiliator</string>
+    <string name="launchUrl" translatable="false">https://affiliator.blurpaper.com/app\?store_app=android</string>
+    <string name="assetStatements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://affiliator.blurpaper.com\"}}]</string>
+</resources>

@@ -24,7 +24,7 @@ jobs:
         env:
           APPS_INPUT: ${{ inputs.apps }}
         run: |
-          ALLOWED='accounter banker blurpaper board calendar caller celler chart coin folder letter mailer noter player printprogress publisher reeler share texter traveller writer'
+          ALLOWED='accounter affiliator banker blurpaper board calendar caller celler chart coin folder letter mailer noter player printprogress publisher reeler share texter traveller writer'
           if [ "$APPS_INPUT" = "all" ]; then WANT="$ALLOWED"; else WANT="$APPS_INPUT"; fi
           LIST=""
           for a in $WANT; do
@@ -41,7 +41,7 @@ jobs:
       - name: Check the build files match the vendored store-wrap
         shell: bash
         env:
-          APP_LIST: 'accounter,banker,blurpaper,board,calendar,caller,celler,chart,coin,folder,letter,mailer,noter,player,printprogress,publisher,reeler,share,texter,traveller,writer'
+          APP_LIST: 'accounter,affiliator,banker,blurpaper,board,calendar,caller,celler,chart,coin,folder,letter,mailer,noter,player,printprogress,publisher,reeler,share,texter,traveller,writer'
         run: |
           set -euo pipefail
           fail=0
