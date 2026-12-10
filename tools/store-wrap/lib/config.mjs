@@ -11,7 +11,7 @@ export const SCHEMA = 1;
 
 const TOP_KEYS = ['$comment', 'schema', 'name', 'shortName', 'startUrl', 'hosts', 'themeColor', 'backgroundColor',
   'icon', 'maskableIcon', 'offline', 'android', 'ios', 'windows'];
-const ANDROID_KEYS = ['packageId', 'versionCode', 'versionName', 'signingFingerprints', 'linkExclude', 'notifications'];
+const ANDROID_KEYS = ['packageId', 'versionCode', 'versionName', 'signingFingerprints', 'linkExclude', 'notifications', 'shareTarget'];
 const IOS_KEYS = ['bundleId', 'teamId', 'appStoreId', 'version', 'build', 'linkExclude', 'openOutside', 'extraHosts', 'usage', 'plugins', 'push', 'files', 'privacyCover'];
 const IOS_PLUGINS = ['share'];
 // Device permissions a page may ask for; iOS ends the app if the purpose text is missing.
@@ -19,6 +19,12 @@ export const IOS_USAGE_KEYS = { camera: 'NSCameraUsageDescription', microphone: 
 // The text sits inside quotes in the setup script and inside XML: no quotes, $, backticks, backslashes, <, >, & or line breaks.
 const USAGE_TEXT = /^[^"'$`\\<>&\r\n]+$/;
 const WINDOWS_KEYS = ['storeId', 'packageName', 'publisher', 'publisherDisplayName', 'version', 'language'];
+// A share target, in the web manifest's share_target shape; the action is a path on hosts[0].
+const SHARE_KEYS = ['action', 'method', 'enctype', 'params'];
+const SHARE_PARAMS = ['title', 'text', 'url', 'files'];
+const FIELD = /^[A-Za-z0-9_.-]{1,64}$/;
+const MIME = /^(\*\/\*|[a-z0-9][a-z0-9!#$&^_.+-]*\/(\*|[a-z0-9][a-z0-9!#$&^_.+-]*))$/;
+const ENCTYPES = ['application/x-www-form-urlencoded', 'multipart/form-data'];
 const OFFLINE_KEYS = ['lang', 'title', 'message', 'retry'];
 
 // Secrets never go in the config: refuse keys and values that look like them.
@@ -84,6 +90,37 @@ function positiveInt(obj, key, path, errors, max) {
 
 function isObject(v) {
   return v !== null && typeof v === 'object' && !Array.isArray(v);
+}
+
+function checkShareTarget(st, errors) {
+  const p = 'config.android.shareTarget';
+  if (!isObject(st)) return void errors.push(`${p}: must be an object ({ action, method, enctype, params })`);
+  unknownKeys(st, SHARE_KEYS, p, errors);
+  if (typeof st.action !== 'string' || !PATH_PREFIX.test(st.action)) errors.push(`${p}.action: must be a path on the main host, like /share (no scheme, host or query)`);
+  // POST only, and stated: GET would put shared text, titles and links in the query string, and so in access logs.
+  const method = st.method;
+  if (method !== 'POST') errors.push(`${p}.method: must be POST (GET would put what was shared in the address and in server logs)`);
+  if (st.enctype !== undefined && !ENCTYPES.includes(st.enctype)) errors.push(`${p}.enctype: must be ${ENCTYPES.join(' or ')}`);
+  if (!isObject(st.params)) return void errors.push(`${p}.params: must be an object (title, text, url, files)`);
+  unknownKeys(st.params, SHARE_PARAMS, `${p}.params`, errors);
+  if (!SHARE_PARAMS.some((k) => st.params[k] !== undefined)) errors.push(`${p}.params: needs at least one of title, text, url or files`);
+  for (const k of ['title', 'text', 'url']) {
+    const v = st.params[k];
+    if (v !== undefined && (typeof v !== 'string' || !FIELD.test(v))) errors.push(`${p}.params.${k}: must be a form field name (letters, digits, _ . -)`);
+  }
+  const files = st.params.files;
+  if (files === undefined) return;
+  if (!Array.isArray(files) || files.length === 0) return void errors.push(`${p}.params.files: must be a non-empty list of { name, accept }`);
+  if (method !== 'POST' || st.enctype !== 'multipart/form-data') errors.push(`${p}: files need method POST and enctype multipart/form-data`);
+  files.forEach((f, i) => {
+    const q = `${p}.params.files[${i}]`;
+    if (!isObject(f)) return void errors.push(`${q}: must be an object ({ name, accept })`);
+    unknownKeys(f, ['name', 'accept'], q, errors);
+    if (typeof f.name !== 'string' || !FIELD.test(f.name)) errors.push(`${q}.name: must be a form field name (letters, digits, _ . -)`);
+    if (!Array.isArray(f.accept) || f.accept.length === 0) return void errors.push(`${q}.accept: must be a non-empty list of MIME types`);
+    // Android picks apps for the share sheet by MIME type only, so file extensions can't be used here.
+    f.accept.forEach((m, j) => { if (typeof m !== 'string' || !MIME.test(m)) errors.push(`${q}.accept[${j}]: must be a MIME type like image/* or application/pdf (not a file extension)`); });
+  });
 }
 
 // Pure check of the parsed JSON. Returns a list of error lines (empty = valid).
@@ -168,6 +205,7 @@ export function validateConfig(cfg) {
       if (a.notifications !== undefined && typeof a.notifications !== 'boolean') {
         errors.push('config.android.notifications: must be true or false');
       }
+      if (a.shareTarget !== undefined) checkShareTarget(a.shareTarget, errors);
     }
   }
 

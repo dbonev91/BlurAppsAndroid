@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.21.0 (2026-12-11, cleared by SharedOrchestrator and SharedSecurity)
+
+- `android.shareTarget`: the app appears in the phone's share sheet and passes what was shared to the site. Same
+  shape as the web manifest's `share_target` (`action` is a path on the main host; `method`, `enctype`, `params`
+  with `title`, `text`, `url`, `files`). The project gets the library's share-target metadata, a `text/plain` SEND
+  filter when the site reads title, text or url, and a SEND + SEND_MULTIPLE filter with the accepted MIME types when it
+  takes files. Files need POST with multipart/form-data; file extensions are refused because Android matches MIME types only.
+  The action is only ever the main host (anything but a plain path is refused) and carries the store-app marker, like
+  the launch URL, so the page that takes the share still knows it is in the app.
+  POST only: GET is refused, because it would put shared text and links in the query string and so in access logs.
+  Shared files reach the browser read-only, per share (library reviewed at 2.7.4; a test stops a version change until
+  that is re-checked).
+- README: the iOS privacy cover also shows behind Control Centre, the notification shade and system prompts.
+
+## 0.20.0 (2026-12-07, cleared)
+
+- `ios.privacyCover`: the iOS shell covers its window with the app's background colour and icon when it leaves the
+  foreground, so the app switcher shows no content.
+- Android dependency verification: the Linux build's extra metadata files (7 BOM and parent poms), checked against
+  Maven Central.
+
 ## 0.19.2 (2026-12-06, for review)
 
 - Fix: 0.19.1's `gradlew.bat` check piped the file and the checksum list into one `sha256sum -c -`, so it always

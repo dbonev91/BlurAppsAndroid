@@ -77,6 +77,40 @@ function notificationIcon() {
 `;
 }
 
+// The share sheet: the library reads the share target from this string and sends what was shared to the site's
+// action address as a POST form (the config refuses GET). Text and links come as text/plain; files only when the site takes them.
+function shareTargetJson(cfg) {
+  const st = cfg.android.shareTarget;
+  // Only ever the main host (the config refuses anything but a path), with the store-app marker like the launch URL.
+  const out = { action: launchUrl(`https://${cfg.hosts[0]}${st.action}`, 'android'), method: 'POST' };
+  if (st.enctype) out.enctype = st.enctype;
+  out.params = st.params;
+  return JSON.stringify(out);
+}
+
+function shareParts(a) {
+  const st = a.shareTarget;
+  if (!st) return '';
+  const types = st.params.files ? [...new Set(st.params.files.flatMap((f) => f.accept))] : [];
+  const files = types.length ? `
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />${types.map((t) => `
+                <data android:mimeType="${xml(t)}" />`).join('')}
+            </intent-filter>` : '';
+  // A site that takes only files would lose shared text, so the app is offered for text only when the site reads it.
+  const takesText = ['title', 'text', 'url'].some((k) => st.params[k] !== undefined);
+  const text = takesText ? `
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>` : '';
+  return `
+            <meta-data android:name="android.support.customtabs.trusted.METADATA_SHARE_TARGET" android:resource="@string/shareTarget" />${text}${files}`;
+}
+
 function manifest(cfg) {
   const a = cfg.android;
   const linkFilters = cfg.hosts.map((h) => `
@@ -126,7 +160,7 @@ function manifest(cfg) {
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>${linkFilters}
+            </intent-filter>${linkFilters}${shareParts(a)}
         </activity>${notifyParts(a)}
     </application>
 
@@ -218,7 +252,8 @@ function strings(cfg) {
     <string name="appName">${androidString(cfg.name)}</string>
     <string name="launcherName">${androidString(cfg.shortName)}</string>
     <string name="launchUrl" translatable="false">${androidString(launchUrl(cfg.startUrl, 'android'))}</string>
-    <string name="assetStatements" translatable="false">${androidString(assetStatements(cfg.hosts))}</string>
+    <string name="assetStatements" translatable="false">${androidString(assetStatements(cfg.hosts))}</string>${cfg.android.shareTarget ? `
+    <string name="shareTarget" translatable="false">${androidString(shareTargetJson(cfg))}</string>` : ''}
 </resources>
 `;
 }
