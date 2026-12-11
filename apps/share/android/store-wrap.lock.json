@@ -2,7 +2,7 @@
   "generator": "store-wrap",
   "version": "0.21.0",
   "kind": "android",
-  "configSha256": "6dc0013919533b060179bcd5a90e0019a39fe6992dd2b095c2f464d7ff22302c",
+  "configSha256": "adaf454dc7fc8ead2fba681e3cd9091916bffca0c1ee0eaa6bbf8cd7e0a6dbc8",
   "tools": {
     "gradle": "9.8.2",
     "gradleSha256": "21bd5da2de49b642904077f38c0efdc7778e92b3ed0889392dca61b97e389607",
@@ -19,8 +19,8 @@
   "files": {
     ".gitignore": "41ffe7a53e06f32ff2789c6254c53b4c9a98c8e5387e08544e6ca0dbee18c23b",
     "README.md": "be3f10d37373513ede78b75d4411730008f84a9e8d0713b7e4f7ee3d76bb0c30",
-    "app/build.gradle": "c97937bb29b57b3507692fee602f47734bb82604b3be6609e551928f01f32207",
-    "app/src/main/AndroidManifest.xml": "1e1eb0532a425aacd433d18bbb81376280f971b6092fc16a9bc10257995d7e7e",
+    "app/build.gradle": "542369d4ce10fc8b829121a2ebaadc6a898dbb9175b63f32b9fb2cb33a1a11b0",
+    "app/src/main/AndroidManifest.xml": "9dad858d63e96f61ffc27ae94217c324ffa5d2c31146d5508138c2e6931a6249",
     "app/src/main/java/com/blurpaper/share/StoreLauncherActivity.java": "9c6cee21a1313716af4bc4831843f5131bc7febd010401efc8fa6b4a58c66108",
     "app/src/main/res/drawable-nodpi/ic_maskable.png": "f04ca9495a252166f08d27731026a8548daa2dd62466235c739c5f1e05c4a847",
     "app/src/main/res/drawable-nodpi/splash.png": "f04ca9495a252166f08d27731026a8548daa2dd62466235c739c5f1e05c4a847",
@@ -30,7 +30,7 @@
     "app/src/main/res/mipmap-xxxhdpi/ic_launcher.png": "f04ca9495a252166f08d27731026a8548daa2dd62466235c739c5f1e05c4a847",
     "app/src/main/res/values/arrays.xml": "42120439fb974c449144a75e97d7a78a787e306ddf3c864ac5cd407b4f669868",
     "app/src/main/res/values/colors.xml": "4a5e93fc641dfcc05e316ccfd2d584274dc48deada98940e804e1f3ae76085df",
-    "app/src/main/res/values/strings.xml": "7d937534ea0c69cb5f013fded223594a17752d2e0d6b98d7a2dcfb80b0df59b5",
+    "app/src/main/res/values/strings.xml": "56caa164b801ceb15930d1242d9e835f4a766373b2c6a126391a44ca5781263e",
     "build.gradle": "f2057a4b67cb814d7ceeb1fb8158ac86153c9e6d8c0b4c3176681370f5de3c4d",
     "gradle.properties": "bcec3f41f03e1fcecc807afe61c5e1e8c922a1dfd8141bb684431b93b82770fa",
     "gradle/verification-metadata.xml": "8886997cae62548da1dd3ea0d656a967fc9a6ba8787d5b4c79f770a2bb638680",

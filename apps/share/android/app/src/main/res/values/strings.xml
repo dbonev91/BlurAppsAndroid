@@ -4,4 +4,5 @@
     <string name="launcherName">BlurShare</string>
     <string name="launchUrl" translatable="false">https://share.blurpaper.com/\?store_app=android</string>
     <string name="assetStatements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://share.blurpaper.com\"}}]</string>
+    <string name="shareTarget" translatable="false">{\"action\":\"https://share.blurpaper.com/share-in\?store_app=android\",\"method\":\"POST\",\"enctype\":\"multipart/form-data\",\"params\":{\"title\":\"title\",\"text\":\"text\",\"url\":\"url\",\"files\":[{\"name\":\"files\",\"accept\":[\"image/jpeg\",\"image/png\",\"image/webp\",\"video/mp4\",\"video/quicktime\",\"video/webm\"]}]}}</string>
 </resources>
