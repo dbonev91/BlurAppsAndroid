@@ -56,6 +56,12 @@
                 <uri-relative-filter-group android:allow="false">
                     <data android:pathPrefix="/studio/out/" />
                 </uri-relative-filter-group>
+                <uri-relative-filter-group android:allow="false">
+                    <data android:path="/auth" />
+                </uri-relative-filter-group>
+                <uri-relative-filter-group android:allow="false">
+                    <data android:pathPrefix="/auth/" />
+                </uri-relative-filter-group>
                 <uri-relative-filter-group android:allow="true">
                     <data android:pathPattern=".*" />
                 </uri-relative-filter-group>

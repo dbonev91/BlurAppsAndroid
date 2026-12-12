@@ -6,7 +6,7 @@ set -uo pipefail
 
 PKG='com.blurpaper.reeler'
 HOSTS=('reeler.blurpaper.com')
-EXCLUDE=('/studio/connect/publisher' '/studio/out')
+EXCLUDE=('/studio/connect/publisher' '/studio/out' '/auth')
 
 ADB="${ADB:-adb}"
 if ! command -v "$ADB" >/dev/null 2>&1 && [ -n "${ANDROID_HOME:-}" ]; then ADB="$ANDROID_HOME/platform-tools/adb"; fi
