@@ -9,7 +9,7 @@ import { xml, androidString, groovy } from './escape.mjs';
 import { deviceCheckScript } from './device-check.mjs';
 import { buildSignedScript } from './build-signed.mjs';
 import { SIGNING_ENV } from './signing-env.mjs';
-import { pngCornerColour } from './png.mjs';
+import { pngCornerColour, pngSilhouette } from './png.mjs';
 
 export { SIGNING_ENV };
 
@@ -66,7 +66,8 @@ function notifyParts(a) {
             android:exported="false" />`;
 }
 
-// A plain bell. Android draws small notification icons as a white silhouette, so a colour icon would show as a blob.
+// A plain bell, used only when the app's icons have no clear mark. Android draws small notification icons as a
+// white silhouette, so a colour icon would show as a blob.
 function notificationIcon() {
   return `<vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp"
@@ -465,6 +466,13 @@ export function androidProject({ config: cfg, icons }) {
     files[`${res}/mipmap-anydpi-v26/ic_launcher.xml`] = adaptiveIcon();
     files[`${res}/drawable/ic_launcher_foreground.xml`] = adaptiveForeground();
   }
-  if (cfg.android.notifications) files[`${res}/drawable/ic_notification.xml`] = notificationIcon();
+  if (cfg.android.notifications) {
+    // The app's own mark as the small icon: the named silhouette, else the maskable icon's mark, else the plain
+    // icon's; the bell only when none has one clear mark.
+    const sources = icons.notificationIcon ? [icons.notificationIcon] : [icons.maskableIcon, icons.icon];
+    const mark = sources.filter(Boolean).map((b) => pngSilhouette(b)).find(Boolean);
+    if (mark) files[`${res}/drawable-nodpi/ic_notification.png`] = mark;
+    else files[`${res}/drawable/ic_notification.xml`] = notificationIcon();
+  }
   return files;
 }

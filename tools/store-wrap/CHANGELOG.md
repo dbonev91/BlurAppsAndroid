@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.22.0 (2026-12-15)
+
+- Android notifications show the app's own mark as the small icon instead of a plain bell: a white silhouette made
+  at generate time from the maskable icon (else the plain icon), cropped to the mark with a small margin, 96x96 in
+  `drawable-nodpi/ic_notification.png`. The mark is every opaque pixel that differs clearly from the background (the
+  commonest colour on a ring 8% in from the edge), or every opaque pixel of a see-through icon. With no clear mark
+  (under 0.5% or over 60% of the icon) the plain bell stays. The manifest still names `@drawable/ic_notification`.
+- `android.notificationIcon` (optional): the mark as its own PNG, for an icon with no single clear mark.
+- `png.mjs`: `pngEncode` (deterministic 8-bit RGBA writer) and `pngSilhouette`.
+- `store-wrap new` takes the site's manifest `share_target` over as `android.shareTarget` (POST on the main host with a
+  plain path; file extensions dropped with a note). A GET one, one on another host or with a query is left out, and
+  the notes say why. Only an https action is taken (SharedSecurity).
+- `store-wrap new` always notes that `android.notifications` is off and when to turn it on, so a site that sends push
+  is not wrapped with its notifications showing as the browser's (SharedOrchestrator).
+- Icons and the notification mark that are links must also lead inside the config's folder (checked on the real path;
+  SharedSecurity).
+
 ## 0.21.0 (2026-12-11, cleared by SharedOrchestrator and SharedSecurity)
 
 - `android.shareTarget`: the app appears in the phone's share sheet and passes what was shared to the site. Same

@@ -98,3 +98,72 @@ test('cli: new writes the draft folder and loads as a config once fixed; a non-e
     assert.ok(JSON.parse(readFileSync(join(out, 'app.config.json'), 'utf8')).name);
   } finally { s.close(); rmSync(dir, { recursive: true, force: true }); }
 });
+
+// The site's own manifest share_target becomes android.shareTarget, so a new app is in the share sheet with no hand work.
+async function draftWith(share_target) {
+  const s = await site({ ...GOOD, ...(share_target ? { share_target } : {}) });
+  try {
+    const r = await newAppFiles(`${s.base}/start`, { id: 'com.example.reader', fingerprint: FP1, delayMs: 0, allowHttpForTests: true });
+    return { cfg: JSON.parse(r.files['app.config.json']), notes: r.notes, problems: r.problems, base: s.base };
+  } finally { s.close(); }
+}
+
+test('new: a POST multipart share_target is taken over; file extensions are dropped with a note', async () => {
+  const { cfg, notes, problems } = await draftWith({ action: '/inbox/share', method: 'post', enctype: 'multipart/form-data',
+    params: { title: 'title', text: 'text', files: [{ name: 'files', accept: ['image/*', '.jpg', 'video/mp4'] }] } });
+  assert.deepEqual(cfg.android.shareTarget, { action: '/inbox/share', method: 'POST', enctype: 'multipart/form-data',
+    params: { title: 'title', text: 'text', files: [{ name: 'files', accept: ['image/*', 'video/mp4'] }] } });
+  assert.ok(notes.some((n) => /share_target/.test(n) && /\.jpg/.test(n)), notes.join('|'));
+  assert.ok(!problems.some((p) => /shareTarget/.test(p)), problems.join("|"));
+});
+
+test('new: a single files object and a single accept string are read too', async () => {
+  const { cfg } = await draftWith({ action: '/s', method: 'POST', enctype: 'multipart/form-data', params: { files: { name: 'f', accept: 'application/pdf' } } });
+  assert.deepEqual(cfg.android.shareTarget.params, { files: [{ name: 'f', accept: ['application/pdf'] }] });
+});
+
+test('new: a text-only urlencoded POST share_target is taken over', async () => {
+  const { cfg } = await draftWith({ action: '/s', method: 'POST', enctype: 'application/x-www-form-urlencoded', params: { url: 'link' } });
+  assert.deepEqual(cfg.android.shareTarget, { action: '/s', method: 'POST', enctype: 'application/x-www-form-urlencoded', params: { url: 'link' } });
+});
+
+test('new: a GET share_target, one on another host, or one with a query is left out with a note saying why', async () => {
+  for (const [st, why] of [
+    [{ action: '/s', params: { text: 't' } }, /POST/],
+    [{ action: 'https://other.example.test/s', method: 'POST', params: { text: 't' } }, /host/],
+    [{ action: '/s?from=share', method: 'POST', params: { text: 't' } }, /query/],
+  ]) {
+    const { cfg, notes, problems } = await draftWith(st);
+    assert.equal(cfg.android.shareTarget, undefined, JSON.stringify(st));
+    assert.ok(notes.some((n) => /share_target/.test(n) && why.test(n)), notes.join('|'));
+    assert.ok(!problems.some((p) => /shareTarget/.test(p)), problems.join("|"));
+  }
+});
+
+test('new: no share_target, no shareTarget and no note about it', async () => {
+  const { cfg, notes } = await draftWith(null);
+  assert.equal(cfg.android.shareTarget, undefined);
+  assert.ok(!notes.some((n) => /share_target/.test(n)));
+});
+
+test('new: a share_target action over plain http on the same host is left out (https only)', async () => {
+  const s = await site({ ...GOOD, share_target: { action: '/s', method: 'POST', params: { text: 't' } } });
+  try {
+    // The page itself is http only because this is a test server; the action must still be https to be taken.
+    const r = await newAppFiles(`${s.base}/start`, { id: 'com.example.reader', delayMs: 0, allowHttpForTests: true, httpShareForTests: false });
+    const cfg = JSON.parse(r.files['app.config.json']);
+    assert.equal(cfg.android.shareTarget, undefined);
+    assert.ok(r.notes.some((n) => /share_target/.test(n) && /https/.test(n)), r.notes.join('|'));
+  } finally { s.close(); }
+});
+
+test('new: the draft says notifications are off and how to turn them on (no silent miss)', async () => {
+  const s = await site(GOOD);
+  try {
+    const r = await newAppFiles(`${s.base}/start`, { id: 'com.example.reader', delayMs: 0, allowHttpForTests: true });
+    const cfg = JSON.parse(r.files['app.config.json']);
+    assert.equal(cfg.android.notifications, false);
+    assert.ok(r.notes.some((n) => /android\.notifications/.test(n) && /push/.test(n)), r.notes.join('|'));
+    assert.match(cfg.$comment, /notifications/);
+  } finally { s.close(); }
+});

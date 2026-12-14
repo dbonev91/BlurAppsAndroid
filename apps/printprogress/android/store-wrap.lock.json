@@ -1,8 +1,8 @@
 {
   "generator": "store-wrap",
-  "version": "0.21.0",
+  "version": "0.22.0",
   "kind": "android",
-  "configSha256": "76c76b08e95abf1cf15da85e0dfa51dd32933bfaede16045c7f17fa284947607",
+  "configSha256": "cfaf331ae2a3e87c9f2d1deeadc68706cec552e2dd92408940d0cd501a887d1e",
   "tools": {
     "gradle": "9.8.2",
     "gradleSha256": "21bd5da2de49b642904077f38c0efdc7778e92b3ed0889392dca61b97e389607",
@@ -18,25 +18,25 @@
   },
   "files": {
     ".gitignore": "41ffe7a53e06f32ff2789c6254c53b4c9a98c8e5387e08544e6ca0dbee18c23b",
-    "README.md": "e8e7f2a770d691e5f6182d72eaf7a2f65cab4150b68988c1ba6039f2c6cd2e23",
-    "app/build.gradle": "6ffd8344e4660fa1174e4d3c8902f3fec3a1931077ef004095f337c81ef28057",
-    "app/src/main/AndroidManifest.xml": "1b5adefddd6bc6d73131803c52f1d4540f04dee4fa9b2fc4bbf3b5bc2763c9df",
-    "app/src/main/java/com/blurpaper/printprogress/StoreLauncherActivity.java": "09745a51eb76798e4c4606bdc67e48ab76f266d154b626f4125252a8f029cee9",
+    "README.md": "5e54b521f5932f29202ade644daf2fa35e0052b87735262b5b7eb8baaee9136d",
+    "app/build.gradle": "3d65069a4a43183c0af42a416bff55ededfd47cb9d4ce0dbefb6da9485e027fa",
+    "app/src/main/AndroidManifest.xml": "4b65138cc7baaf5368a232512a61369e2a20b7c7f10f1789a2521cf60ccb0ce7",
+    "app/src/main/java/com/blurpaper/printprogress/StoreLauncherActivity.java": "38caa2d3729463ba94fc776ce558c9823ab1b1999585b8b19ba075449a1b7132",
     "app/src/main/res/drawable-nodpi/ic_maskable.png": "a0db9239e1c06e02e0fa8ee42525e0e17517c83d75231187f927e68b302d70b0",
+    "app/src/main/res/drawable-nodpi/ic_notification.png": "ec319f7ef27942f5fc493cf80548990f4abed1fb5e035c0ff54ae46a73ac842c",
     "app/src/main/res/drawable-nodpi/splash.png": "cf50ff1a1175d5110c9c56f350ea93779b778bb31fa0ff41e75e7425a318124a",
     "app/src/main/res/drawable/ic_launcher_foreground.xml": "593523664fa07ad0716329d1812a75c39562a5471c61c4004902c411f57e9a71",
-    "app/src/main/res/drawable/ic_notification.xml": "b4305590c936701b69733b8dee5758eed9cbdb61cb1863c5859427e52c06242c",
     "app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml": "32715ff646f6b9fef7c321138e4a14556c4a1f98a87b06070b56f41643dad718",
     "app/src/main/res/mipmap-xxxhdpi/ic_launcher.png": "cf50ff1a1175d5110c9c56f350ea93779b778bb31fa0ff41e75e7425a318124a",
     "app/src/main/res/values/arrays.xml": "42120439fb974c449144a75e97d7a78a787e306ddf3c864ac5cd407b4f669868",
     "app/src/main/res/values/colors.xml": "4a5e93fc641dfcc05e316ccfd2d584274dc48deada98940e804e1f3ae76085df",
     "app/src/main/res/values/strings.xml": "dad1272113f60078535b337d13c0a8f738b305a1816b85cbc1b71ac6cb710258",
-    "build.gradle": "f2057a4b67cb814d7ceeb1fb8158ac86153c9e6d8c0b4c3176681370f5de3c4d",
+    "build.gradle": "88a5e8037451bbc67f6515c1ab38cb7f48855aa211bafed51a3d63f1b15bf6d4",
     "gradle.properties": "bcec3f41f03e1fcecc807afe61c5e1e8c922a1dfd8141bb684431b93b82770fa",
     "gradle/verification-metadata.xml": "8886997cae62548da1dd3ea0d656a967fc9a6ba8787d5b4c79f770a2bb638680",
     "gradle/wrapper/gradle-wrapper.properties": "31351d287f4f4cc2f329f6f3795c5deb38f0681826471709fda59a499c5ea1d5",
-    "scripts/build-signed.ps1": "c014f8b0231ef5d93f94adefb53cdef711a68a8a376c6e7b07e77967d3b7243f",
-    "scripts/device-check.sh": "ebc6a83e75ceacbe141ed54daff8f47ba1b2e989e6d45de3d7e09204f3c0a803",
-    "settings.gradle": "e37126a46562c7b8bae7476b14730dc5e648fce982cf73256f1d24997a3d8020"
+    "scripts/build-signed.ps1": "acc17e44978ad493c835f43c0038ed9f5db31d6bf1981bacb3221948b05a92f6",
+    "scripts/device-check.sh": "a7e227fba8e86433e94b54fd55de1e69812ecb5acedf873ba663b0a28859ebb7",
+    "settings.gradle": "25e6585b79fe2bcd82cda8c749d5a94c0019e1e745c0b167d5af72f0b74281e8"
   }
 }

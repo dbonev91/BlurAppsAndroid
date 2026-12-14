@@ -19,6 +19,35 @@ function fullColour(c) {
   return m ? `#${m[1]}${m[1]}${m[2]}${m[2]}${m[3]}${m[3]}`.toLowerCase() : c.trim();
 }
 
+// The manifest's share_target as android.shareTarget, or null with a note saying why it was left out. Android needs
+// POST on the main host with a plain path; file extensions are dropped (Android matches MIME types only).
+function shareTargetOf(st, manifestUrl, host, notes, allowHttp = false) {
+  if (!st || typeof st !== 'object') return null;
+  const skip = (why) => { notes.push(`share_target not taken: ${why}`); return null; };
+  let action;
+  try { action = new URL(st.action || '.', manifestUrl); } catch { return skip('its action is not a URL'); }
+  if (action.protocol !== 'https:' && !allowHttp) return skip('its action is not https');
+  if (action.host !== host) return skip(`its action is on ${action.host}, not the main host ${host}`);
+  if (action.search) return skip('its action has a query; use a plain path');
+  const method = String(st.method || 'GET').toUpperCase();
+  if (method !== 'POST') return skip('it uses GET; the app needs POST (GET puts what was shared in the address and in server logs)');
+  const p = st.params && typeof st.params === 'object' ? st.params : {};
+  const params = {};
+  for (const k of ['title', 'text', 'url']) if (typeof p[k] === 'string') params[k] = p[k];
+  if (p.files !== undefined) {
+    const dropped = [];
+    params.files = (Array.isArray(p.files) ? p.files : [p.files]).map((f) => {
+      const accept = (Array.isArray(f && f.accept) ? f.accept : [f && f.accept]).filter((a) => typeof a === 'string');
+      dropped.push(...accept.filter((a) => !a.includes('/')));
+      return { name: f && f.name, accept: accept.filter((a) => a.includes('/')) };
+    });
+    if (dropped.length) notes.push(`share_target: file extensions dropped (${dropped.join(', ')}); Android matches MIME types only`);
+  }
+  const out = { action: action.pathname, method: 'POST', ...(st.enctype ? { enctype: st.enctype } : {}), params };
+  const problems = validateConfig({ schema: 1, android: { shareTarget: out } }).filter((e) => e.startsWith('config.android.shareTarget'));
+  return problems.length ? skip(problems.join('; ')) : out;
+}
+
 export async function newAppFiles(url, opts = {}) {
   const fetchImpl = opts.fetchImpl || fetch;
   const delayMs = opts.delayMs ?? 300;
@@ -60,10 +89,14 @@ export async function newAppFiles(url, opts = {}) {
     else notes.push(`${icon.src} is not a 512x512 PNG (${r.status})`);
   }
 
+  const shareTarget = shareTargetOf(manifest.share_target, manifestUrl, start.host, notes, opts.httpShareForTests ?? Boolean(opts.allowHttpForTests));
+  // Off by default, but never silently: an app whose site sends push and keeps this off shows them through the browser.
+  notes.push('android.notifications is off: turn it on if the site sends web push, or its notifications show as the browser\'s, not the app\'s');
+
   const date = new Date().toISOString().slice(0, 10);
   const cfg = {
     $comment: `DRAFT from ${start.origin} by store-wrap new ${TEMPLATE_VERSION}, ${date}. Review before the first build: `
-      + 'android/ios linkExclude (sign-in, admin, embeds), ios.openOutside, ios.extraHosts (sign-in hosts), push, usage texts.',
+      + 'android/ios linkExclude (sign-in, admin, embeds), ios.openOutside, ios.extraHosts (sign-in hosts), push (android.notifications: true if the site sends web push), usage texts.',
     schema: 1,
     name: manifest.name,
     shortName: manifest.short_name || manifest.name,
@@ -74,7 +107,8 @@ export async function newAppFiles(url, opts = {}) {
     ...(files['icons/icon-512.png'] ? { icon: 'icons/icon-512.png' } : {}),
     ...(files['icons/icon-maskable-512.png'] ? { maskableIcon: 'icons/icon-maskable-512.png' } : {}),
     android: { packageId: opts.id, versionCode: 1, versionName: '1.0.0',
-      ...(opts.fingerprint ? { signingFingerprints: [opts.fingerprint] } : {}), notifications: false },
+      ...(opts.fingerprint ? { signingFingerprints: [opts.fingerprint] } : {}), notifications: false,
+      ...(shareTarget ? { shareTarget } : {}) },
     ios: { bundleId: opts.id, version: '1.0.0', build: 1, plugins: ['share'] },
   };
   files['app.config.json'] = `${JSON.stringify(cfg, null, 2)}\n`;

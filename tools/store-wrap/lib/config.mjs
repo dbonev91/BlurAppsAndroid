@@ -1,17 +1,17 @@
 // Loads and checks one app.config.json. Every value an app supplies comes from here;
 // the template itself holds no app names, addresses, colours or IDs.
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
 import { dirname, resolve, isAbsolute, relative, sep } from 'node:path';
 import { createHash } from 'node:crypto';
 import { MARKER_PARAM } from './marker.mjs';
-import { pngSize } from './png.mjs';
+import { pngSize, pngSilhouette } from './png.mjs';
 
 export const SCHEMA = 1;
 
 const TOP_KEYS = ['$comment', 'schema', 'name', 'shortName', 'startUrl', 'hosts', 'themeColor', 'backgroundColor',
   'icon', 'maskableIcon', 'offline', 'android', 'ios', 'windows'];
-const ANDROID_KEYS = ['packageId', 'versionCode', 'versionName', 'signingFingerprints', 'linkExclude', 'notifications', 'shareTarget'];
+const ANDROID_KEYS = ['packageId', 'versionCode', 'versionName', 'signingFingerprints', 'linkExclude', 'notifications', 'notificationIcon', 'shareTarget'];
 const IOS_KEYS = ['bundleId', 'teamId', 'appStoreId', 'version', 'build', 'linkExclude', 'openOutside', 'extraHosts', 'usage', 'plugins', 'push', 'files', 'privacyCover'];
 const IOS_PLUGINS = ['share'];
 // Device permissions a page may ask for; iOS ends the app if the purpose text is missing.
@@ -205,6 +205,11 @@ export function validateConfig(cfg) {
       if (a.notifications !== undefined && typeof a.notifications !== 'boolean') {
         errors.push('config.android.notifications: must be true or false');
       }
+      if (a.notificationIcon !== undefined) {
+        const v = a.notificationIcon;
+        if (typeof v !== 'string' || !v.toLowerCase().endsWith('.png') || isAbsolute(v)) errors.push('config.android.notificationIcon: must be a relative path to a .png file');
+        else if (a.notifications !== true) errors.push('config.android.notificationIcon: only with config.android.notifications: true');
+      }
       if (a.shareTarget !== undefined) checkShareTarget(a.shareTarget, errors);
     }
   }
@@ -324,10 +329,17 @@ export function validateConfig(cfg) {
   return errors;
 }
 
-function readIcon(baseDir, rel, key, errors) {
+function readIcon(baseDir, rel, key, errors, min = 512) {
   const full = resolve(baseDir, rel);
   const back = relative(baseDir, full);
   if (back.startsWith('..') || isAbsolute(back) || back.split(sep).includes('..')) {
+    errors.push(`config.${key}: must stay inside the config's folder`);
+    return undefined;
+  }
+  // A link inside the folder may point outside it: check where it really leads, too.
+  let real;
+  try { real = relative(realpathSync(baseDir), realpathSync(full)); } catch { errors.push(`config.${key}: file not found`); return undefined; }
+  if (real.startsWith('..') || isAbsolute(real) || real.split(sep).includes('..')) {
     errors.push(`config.${key}: must stay inside the config's folder`);
     return undefined;
   }
@@ -336,7 +348,7 @@ function readIcon(baseDir, rel, key, errors) {
   try {
     const { width, height } = pngSize(buf);
     if (width !== height) errors.push(`config.${key}: must be square (is ${width}x${height})`);
-    else if (width < 512) errors.push(`config.${key}: must be at least 512x512 (is ${width}x${height})`);
+    else if (width < min) errors.push(`config.${key}: must be at least ${min}x${min} (is ${width}x${height})`);
   } catch (e) {
     errors.push(`config.${key}: ${e.message}`);
   }
@@ -356,6 +368,12 @@ export function loadConfig(file) {
   if (errors.length === 0) {
     icons.icon = readIcon(baseDir, cfg.icon, 'icon', errors);
     if (cfg.maskableIcon) icons.maskableIcon = readIcon(baseDir, cfg.maskableIcon, 'maskableIcon', errors);
+    if (cfg.android && cfg.android.notificationIcon) {
+      icons.notificationIcon = readIcon(baseDir, cfg.android.notificationIcon, 'android.notificationIcon', errors, 96);
+      if (icons.notificationIcon && !errors.some((e) => e.startsWith('config.android.notificationIcon')) && !pngSilhouette(icons.notificationIcon)) {
+        errors.push('config.android.notificationIcon: needs one clear mark (an 8-bit RGBA PNG, the mark on a transparent or flat background)');
+      }
+    }
   }
   if (errors.length) {
     const err = new Error(`app.config.json has ${errors.length} problem(s):\n- ${errors.join('\n- ')}`);

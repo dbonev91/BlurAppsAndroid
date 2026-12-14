@@ -1,5 +1,5 @@
 // Reads PNG headers and 8-bit RGB/RGBA pixels. No image library needed.
-import { inflateSync } from 'node:zlib';
+import { inflateSync, deflateSync } from 'node:zlib';
 
 const SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 // Icons are small; a bigger inflated image is refused rather than read into memory.
@@ -95,4 +95,80 @@ export function pngReach(buf) {
     }
   }
   return far / width;
+}
+
+// CRC-32 as PNG chunks use it (zlib.crc32 is missing before Node 22.2).
+const CRC_TABLE = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
+function crc32(buf) { let c = 0xffffffff; for (const b of buf) c = CRC_TABLE[(c ^ b) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+
+// An 8-bit RGBA PNG from raw pixels (filter 0 on every row). Deterministic: the same pixels give the same bytes.
+export function pngEncode(width, height, rgba) {
+  const chunk = (type, data) => {
+    const len = Buffer.alloc(4); len.writeUInt32BE(data.length);
+    const body = Buffer.concat([Buffer.from(type, 'latin1'), data]);
+    const crc = Buffer.alloc(4); crc.writeUInt32BE(crc32(body) >>> 0);
+    return Buffer.concat([len, body, crc]);
+  };
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(width, 0); ihdr.writeUInt32BE(height, 4); ihdr[8] = 8; ihdr[9] = 6;
+  const raw = Buffer.alloc(height * (1 + width * 4));
+  for (let y = 0; y < height; y++) rgba.copy(raw, y * (1 + width * 4) + 1, y * width * 4, (y + 1) * width * 4);
+  return Buffer.concat([SIGNATURE, chunk('IHDR', ihdr), chunk('IDAT', deflateSync(raw, { level: 9 })), chunk('IEND', Buffer.alloc(0))]);
+}
+
+// The icon's mark as a white silhouette on transparent, size x size, cropped to the mark with a small margin.
+// The mark is every opaque pixel when the corner is see-through; otherwise every opaque pixel that differs
+// clearly from the background, the commonest colour on a ring 8% in from the edge (a full-bleed icon's
+// background). Returns null when there is no clear mark: unreadable, or the mark covers under 0.5% or over 60%.
+export function pngSilhouette(buf, size = 96) {
+  let img;
+  try { img = pngPixels(buf); } catch { return null; }
+  if (!img || img.width !== img.height) return null;
+  const { width: w, rgba } = img;
+  const px = (x, y) => (y * w + x) * 4;
+  const seeThrough = rgba[3] < 128;
+  let bg = null;
+  if (!seeThrough) {
+    const inset = Math.floor(w * 0.08), seen = new Map();
+    const count = (x, y) => {
+      const o = px(x, y); if (rgba[o + 3] < 128) return;
+      const k = ((rgba[o] >> 3) << 10) | ((rgba[o + 1] >> 3) << 5) | (rgba[o + 2] >> 3);
+      const e = seen.get(k); if (e) e.n++; else seen.set(k, { n: 1, o });
+    };
+    for (let i = inset; i < w - inset; i++) { count(i, inset); count(i, w - 1 - inset); count(inset, i); count(w - 1 - inset, i); }
+    let best = null; for (const e of seen.values()) if (!best || e.n > best.n) best = e;
+    if (!best) return null;
+    bg = [rgba[best.o], rgba[best.o + 1], rgba[best.o + 2]];
+  }
+  const mask = new Uint8Array(w * w);
+  let marked = 0, x0 = w, y0 = w, x1 = -1, y1 = -1;
+  for (let y = 0; y < w; y++) {
+    for (let x = 0; x < w; x++) {
+      const o = px(x, y);
+      if (rgba[o + 3] < 128) continue;
+      if (bg && Math.abs(rgba[o] - bg[0]) + Math.abs(rgba[o + 1] - bg[1]) + Math.abs(rgba[o + 2] - bg[2]) <= 64) continue;
+      mask[y * w + x] = 1; marked++;
+      if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+    }
+  }
+  const share = marked / (w * w);
+  if (share < 0.005 || share > 0.6) return null;
+  const side = Math.max(x1 - x0 + 1, y1 - y0 + 1) * 1.08;
+  const left = (x0 + x1 + 1) / 2 - side / 2, top = (y0 + y1 + 1) / 2 - side / 2;
+  const out = Buffer.alloc(size * size * 4);
+  const N = 4; // samples per axis in each output pixel
+  for (let oy = 0; oy < size; oy++) {
+    for (let ox = 0; ox < size; ox++) {
+      let hits = 0;
+      for (let sy = 0; sy < N; sy++) {
+        for (let sx = 0; sx < N; sx++) {
+          const x = Math.floor(left + ((ox + (sx + 0.5) / N) * side) / size);
+          const y = Math.floor(top + ((oy + (sy + 0.5) / N) * side) / size);
+          if (x >= 0 && y >= 0 && x < w && y < w && mask[y * w + x]) hits++;
+        }
+      }
+      if (hits) { const o = (oy * size + ox) * 4; out[o] = out[o + 1] = out[o + 2] = 255; out[o + 3] = Math.round((hits * 255) / (N * N)); }
+    }
+  }
+  return pngEncode(size, size, out);
 }
