@@ -281,9 +281,10 @@ function arrays(cfg) {
 }
 
 // A web maskable icon keeps its content in the middle 80% of the image; an adaptive icon shows only the middle
-// 72 of its 108dp. So the whole image is inset by 18dp to fill exactly the visible part, and the margin that some
+// 72 of its 108dp. So the whole image is inset by 18/108 (16.667%) to fill exactly the visible part, and the margin that some
 // launchers show (moving layers, larger masks) is the icon's own corner colour, flat. A full-size copy of the image
-// there showed slivers of a large glyph around the inset one.
+// there showed slivers of a large glyph around the inset one. The inset is a share, not 18dp: a fixed one stays 18dp
+// when the system draws the icon small (a brief notification pop-up), and the mark shrinks to a dot.
 function adaptiveIcon() {
   return `<?xml version="1.0" encoding="utf-8"?>
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
@@ -297,7 +298,7 @@ function adaptiveForeground() {
   return `<?xml version="1.0" encoding="utf-8"?>
 <inset xmlns:android="http://schemas.android.com/apk/res/android"
     android:drawable="@drawable/ic_maskable"
-    android:inset="18dp" />
+    android:inset="16.667%" />
 `;
 }
 

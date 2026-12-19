@@ -115,7 +115,11 @@ test('android: the maskable icon fills only the visible 72dp of the 108dp adapti
   assert.match(files['app/src/main/res/values/colors.xml'], /<color name="ic_launcher_background">#404040<\/color>/);
   const fg = files['app/src/main/res/drawable/ic_launcher_foreground.xml'];
   assert.ok(fg.includes('android:drawable="@drawable/ic_maskable"'));
-  assert.ok(fg.includes('android:inset="18dp"'));
+  // A share of the icon, never a fixed dp: a system surface that draws the icon small (a brief notification pop-up)
+  // keeps 18dp at 18dp, and the mark shrinks to a dot (seen on a Samsung phone, 2026-12-19).
+  const inset = /android:inset="([^"]+)"/.exec(fg)[1];
+  assert.match(inset, /^[\d.]+%$/);
+  assert.ok(Math.abs(parseFloat(inset) - 100 * 18 / 108) < 0.01, inset);
 });
 
 test('png: the top-left pixel is read for RGB and RGBA; transparent or other kinds give null', async () => {

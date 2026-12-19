@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.22.1 (2026-12-19)
+
+- The Android adaptive icon's inset is a share of the icon (16.667%, 18 of 108dp) instead of a fixed 18dp. Where the
+  system draws the icon small, such as Samsung's "Brief" notification pop-up, the fixed inset left a dot instead of the
+  mark. At the full 108dp size nothing changes. 0.22.0 changed the notification small icon, which that pop-up does not
+  use. Proven on a phone with two test apps that differed only in the inset.
+
 ## 0.22.0 (2026-12-15)
 
 - Android notifications show the app's own mark as the small icon instead of a plain bell: a white silhouette made
