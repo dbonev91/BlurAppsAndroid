@@ -284,7 +284,8 @@ function arrays(cfg) {
 // 72 of its 108dp. So the whole image is inset by 18/108 (16.667%) to fill exactly the visible part, and the margin that some
 // launchers show (moving layers, larger masks) is the icon's own corner colour, flat. A full-size copy of the image
 // there showed slivers of a large glyph around the inset one. The inset is a share, not 18dp: a fixed one stays 18dp
-// when the system draws the icon small (a brief notification pop-up), and the mark shrinks to a dot.
+// when the system draws the icon small (a brief notification pop-up), and the mark shrinks to a dot. A share needs
+// Android 8 (API 26), so only the icon in mipmap-anydpi-v26 may use this drawable.
 function adaptiveIcon() {
   return `<?xml version="1.0" encoding="utf-8"?>
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">

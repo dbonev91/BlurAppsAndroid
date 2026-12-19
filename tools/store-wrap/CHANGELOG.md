@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.23.0 (2026-12-19)
+
+- `release-workflow`: no `max-parallel`, so all chosen apps wait for the `release` environment together and one approval
+  covers the run. The plan job first shows each app's id and versionCode and the commit in the run summary. With the limit of 2, the key holder was asked again for every two apps. The environment, its reviewer,
+  the secrets and every check are unchanged.
+
 ## 0.22.1 (2026-12-19)
 
 - The Android adaptive icon's inset is a share of the icon (16.667%, 18 of 108dp) instead of a fixed 18dp. Where the

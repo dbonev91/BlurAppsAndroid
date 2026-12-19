@@ -131,6 +131,10 @@ One-time setup by the key holder (never through a session, a message or a log):
    `UPLOAD_KEYSTORE_PASSWORD`, `UPLOAD_KEY_ALIAS`, `UPLOAD_KEY_PASSWORD`.
 3. Keep Play App Signing on: Google holds the app-signing key, so a leaked upload key can be reset.
 
+One approval covers the whole run: every chosen app's signing job waits for `release` at the same time. The plan
+job's summary lists the apps, their ids and versionCodes and the commit. Read it, and approve once all of them are
+waiting. Re-running a failed app asks again.
+
 With `--vendored tools/store-wrap` (a copy of the reviewed store-wrap tag in the repo, e.g. from `git archive`), the
 plan job first regenerates each app's `android/` folder and the workflow with that copy and stops on any difference.
 Its summary shows the vendored version and git tree hash: compare the tree with the reviewed tag's tree before

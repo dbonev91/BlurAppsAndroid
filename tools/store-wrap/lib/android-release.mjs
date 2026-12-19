@@ -63,12 +63,40 @@ SUM=$(cd __SW__ && find . -type f | LC_ALL=C sort | xargs sha256sum | sha256sum 
 } >> "$GITHUB_STEP_SUMMARY"
 exit $fail`;
 
-function driftSteps(apps, vendored) {
-  const { checkout, setupNode } = IOS.actions;
+// Bash run in the plan job (no secrets), so the key holder sees what an approval covers: read from the build files
+// themselves, not from the config. CHOSEN is the checked list the build job takes.
+const SHOW_SCRIPT = String.raw`set -euo pipefail
+ROWS=""
+for a in $(echo "$CHOSEN" | tr -d '[]"' | tr , " "); do
+  G="apps/$a/android/app/build.gradle"
+  ID=$(sed -nE "s/^ *applicationId = '([A-Za-z0-9_.]+)'$/\1/p" "$G")
+  CODE=$(sed -nE 's/^ *versionCode = ([0-9]+)$/\1/p' "$G")
+  [ -n "$ID" ] && [ -n "$CODE" ] || { echo "$G: no applicationId or versionCode" >&2; exit 1; }
+  ROWS="$ROWS| $a | $ID | $CODE |"$'\n'
+done
+{
+  echo "### Waiting for approval: one approval signs all of these"
+  echo "Commit $GITHUB_SHA"
+  echo
+  echo "| App | Id | versionCode |"
+  echo "|---|---|---|"
+  printf %s "$ROWS"
+} | tee -a "$GITHUB_STEP_SUMMARY"`;
+
+function showSteps() {
   return [
-    `      - uses: ${checkout.repo}@${checkout.sha} # ${checkout.tag}`,
-    '        with:',
-    '          persist-credentials: false',
+    '      - name: Show what is waiting for approval',
+    '        shell: bash',
+    '        env:',
+    '          CHOSEN: ${{ steps.pick.outputs.apps }}',
+    '        run: |',
+    ...SHOW_SCRIPT.split('\n').map((l) => `          ${l}`),
+  ];
+}
+
+function driftSteps(apps, vendored) {
+  const { setupNode } = IOS.actions;
+  return [
     `      - uses: ${setupNode.repo}@${setupNode.sha} # ${setupNode.tag}`,
     '        with:',
     `          node-version: '${IOS.node}'`,
@@ -129,16 +157,20 @@ export function androidReleaseWorkflow(apps, opts = {}) {
     '          done',
     '          [ -n "$LIST" ] || { echo "no apps chosen" >&2; exit 1; }',
     '          echo "apps=[${LIST%,}]" >> "$GITHUB_OUTPUT"',
+    `      - uses: ${checkout.repo}@${checkout.sha} # ${checkout.tag}`,
+    '        with:',
+    '          persist-credentials: false',
     ...(vendored ? driftSteps(apps, vendored) : []),
+    ...showSteps(),
     '',
     '  build:',
     '    needs: plan',
     '    runs-on: ubuntu-24.04',
     '    environment: release',
     '    timeout-minutes: 40',
+    // No max-parallel here: an approval covers only the jobs already waiting, so a limit would ask once per batch.
     '    strategy:',
     '      fail-fast: false',
-    '      max-parallel: 2',
     '      matrix:',
     '        app: ${{ fromJSON(needs.plan.outputs.apps) }}',
     '    defaults:',
